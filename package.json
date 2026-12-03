@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "start": "node app.js"
+  },
   "type": "module",
   "dependencies": {
     "ejs": "^7.0.2",
