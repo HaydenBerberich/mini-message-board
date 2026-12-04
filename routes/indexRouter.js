@@ -3,21 +3,6 @@ import { getMessages, addMessage, getMessage } from "../db/queries.js";
 
 const indexRouter = Router();
 
-const messages = [
-  {
-    id: crypto.randomUUID(),
-    text: "Hi there!",
-    user: "Amando",
-    added: new Date(),
-  },
-  {
-    id: crypto.randomUUID(),
-    text: "Hello World!",
-    user: "Charles",
-    added: new Date(),
-  },
-];
-
 indexRouter.get("/", async (req, res) => {
   const messages = await getMessages();
   res.render("index", { messages });
