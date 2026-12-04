@@ -8,7 +8,7 @@
 <body>
     <h1>Mini Message Board</h1>
     <% messages.forEach(message => { %>
-        <h2><%= message.user %></h2>
+        <h2><%= message.username %></h2>
         <p><%= message.text %></p>
         <p><%= message.added %></p>
         <a href="/<%= message.id %>">Open</a>

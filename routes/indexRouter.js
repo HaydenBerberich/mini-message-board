@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { getMessages, addMessage, getMessage } from "../db/queries.js";
 
 const indexRouter = Router();
 
@@ -17,7 +18,8 @@ const messages = [
   },
 ];
 
-indexRouter.get("/", (req, res) => {
+indexRouter.get("/", async (req, res) => {
+  const messages = await getMessages();
   res.render("index", { messages });
 });
 
@@ -25,21 +27,14 @@ indexRouter.get("/new", (req, res) => {
   res.render("form");
 });
 
-indexRouter.post("/new", (req, res) => {
-  messages.push({
-    id: crypto.randomUUID(),
-    text: req.body.text,
-    user: req.body.author,
-    added: new Date(),
-  });
+indexRouter.post("/new", async (req, res) => {
+  await addMessage(req.body.text, req.body.author);
 
   res.redirect("/");
 });
 
-indexRouter.get("/:messageId", (req, res) => {
-  const message = messages.find(
-    (message) => message.id === req.params.messageId,
-  );
+indexRouter.get("/:messageId", async (req, res) => {
+  const message = await getMessage(req.params.messageId);
 
   res.render("message", { message });
 });
